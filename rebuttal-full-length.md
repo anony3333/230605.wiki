@@ -1,3 +1,34 @@
+We appreciate all reviewers for their valuable comments and will consider all suggestions to revise the final paper.
+
+**Reviewer 2 & 3**
+
+Q1: Further GPU optimizations
+
+A1: AMPStencil can be further accelerated by using shared memory for mesh, overlapping computation and precision conversion, and using different threads for high-precision cells and low-precision cells to achieve load balance between SM. AMPStencil can also use tensor/matrix cores [A] to accelerate low-precision stencil computation.
+
+[A] Toward accelerated stencil computation by adapting tensor core unit on GPU, ICS22
+
+---
+
+**Reviewer 2 & 4**
+
+Q1: Limited performance improvement using FP64-FP32
+ 
+A1: AMPStencil is proposed to target stencil-based applications that are generally memory-bound on GPU. The limited performance speedup when replacing FP64 with FP32 can hardly improve the performance of stencil-based applications evaluated in our paper (speedup less than 5%), which is proved by the experiment results shown in Table 1. For FP16, the memory access transactions can be merged and stencil's compute intensity is increased. Thus, stencil can obtain significant benefits with FP16. 
+
+Q2: Applicable for using average error
+
+A2: For dominance-shifting applications, the state of the simulation result is more important and can be reflected by mean error. For example, grain growth application focus on simulating the interface between two grains[3], which can be reflected by the average error of concentration of each grain.  
+
+---
+
+**Reviewer 4 & 5**
+
+Q1: Applicability of AMPStencil
+
+A1: The dominance-shifting application is a wide category of applications whose accuracy can be satisfied without calculating the whole mesh in high precision, such as gravitational wave propagation[7], meteorological simulation[14], and materials manufacture[3,23]. 
+
+---
 **Reviewer 1**
 
 Q1: Meaning of "Towards" and "AMP"
@@ -70,7 +101,7 @@ A5: When threshold is 0.001, the maximum absolute error is 1E-07 and maximum rel
 
 ---
 
-Reviewer 5
+**Reviewer 5**
 
 Q1: Relevance to the conference and multi-GPUs
 
